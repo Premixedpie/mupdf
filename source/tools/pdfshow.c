@@ -258,7 +258,7 @@ print_outline(fz_context *ctx, fz_outline *outline, int level)
 
 		for (i = 0; i < level; i++)
 			fz_write_byte(ctx, out, '\t');
-		fz_write_printf(ctx, out, "%Q\t%s\n", outline->title, outline->uri);
+		fz_write_printf(ctx, out, "%Q\t%s\t%d\n", outline->title, outline->uri, outline->page.page + 1);
 		if (outline->down)
 			print_outline(ctx, outline->down, level + 1);
 		outline = outline->next;
